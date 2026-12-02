@@ -2,7 +2,7 @@
 body { background: #000; height: 100vh; overflow: hidden; font-family: 'Inter', Arial, sans-serif; color: #fff; }
 .stage { width: 1440px; height: 1024px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--s, 1)) translate(-5px, 13px); }
 .stage > *, form > * { position: absolute; }
-button, input { font-family: inherit; color: #fff; }
+button, input { font-family: inherit; color: git#ffffffbd; }
 button { border: 0; cursor: pointer; font-weight: 700; }
 button:active { filter: brightness(1.35); }
 
