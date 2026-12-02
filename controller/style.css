@@ -1,0 +1,63 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; height: 100vh; overflow: hidden; font-family: 'Inter', Arial, sans-serif; color: #fff; }
+.stage { width: 1440px; height: 1024px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--s, 1)) translate(-5px, 13px); }
+.stage > *, form > * { position: absolute; }
+button, input { font-family: inherit; color: #fff; }
+button { border: 0; cursor: pointer; font-weight: 700; }
+button:active { filter: brightness(1.35); }
+
+/* Badan controller */
+.side { top: 208px; width: 260px; height: 607px; }
+.side.left { left: 133px; background: #006eff; border-radius: 60px 0 0 60px; }
+.side.right { left: 1058px; background: #ff3265; border-radius: 0 60px 60px 0; }
+.screen { left: 322px; top: 208px; width: 800px; height: 607px; background: #575757; border: 5px solid #3a3a3a; border-radius: 40px; }
+.title { left: 505px; top: 183px; width: 430px; height: 80px; background: #2c2c2c; border-radius: 30px; font-size: 29px; font-weight: 700; display: flex; align-items: center; justify-content: center; white-space: pre; }
+.title span { color: #00b2ff; }
+
+/* Kontrol kiri */
+.joystick { left: 176px; top: 369px; width: 109px; height: 104px; background: #000; border-radius: 50%; }
+.dpad { width: 48px; height: 47px; background: #000; border-radius: 50%; font-size: 20px; }
+
+.movement { left: 171px; top: 274px; font-size: 20px; font-weight: 700; }
+.act { left: 1140px; width: 162px; height: 76px; background: #333132; border: 2px solid #aaa; border-radius: 14px; font-size: 32px; }
+.act:disabled { cursor: not-allowed; filter: none; }
+.status { left: 619px; top: 306px; width: 208px; height: 58px; border-radius: 22px; background: #6b6b6b; border: 1px solid #333; box-shadow: inset 0 -2px 3px #999, inset 0 2px 3px #555; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 15px; }
+.status i { width: 16px; height: 16px; border-radius: 50%; }
+.card { top: 378px; background: #cbcbcb; color: #000; border: 1px solid #555; border-radius: 34px; box-shadow: 0 8px 30px rgba(0,0,0,.25), inset 0 0 8px #fff; font-size: 24px; line-height: 29px; text-align: center; }
+.card { left: 556px; width: 334px; height: 177px; padding-top: 47px; }
+.act.grip { left: 1159px; top: 416px; width: 117px; height: 114px; border-width: 1px; border-radius: 50%; }
+.red { background: #f00; box-shadow: 0 3px 5px rgba(0,0,0,.3); }
+.stop { left: 632px; top: 606px; width: 182px; height: 48px; border-radius: 15px; font-size: 20px; }
+.logout { left: 678px; top: 757px; width: 88px; height: 32px; border-radius: 15px; font-size: 15px; }
+/* Kontrol kanan (kosong di halaman masuk) */
+.blank { background: #333132; border: 1px solid #aaa; }
+.blank.circle { left: 1162px; top: 410px; width: 117px; height: 114px; border-radius: 50%; }
+.blank.rect { left: 1140px; top: 551px; width: 162px; height: 76px; border-width: 2px; border-radius: 14px; }
+
+/* Form */
+.pill { left: 619px; top: 306px; width: 208px; height: 58px; border-radius: 22px; background: #6b6b6b; border: 1px solid #333; box-shadow: inset 0 -2px 3px #999, inset 0 2px 3px #555; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+label { left: 418px; font-size: 12px; font-weight: 700; }
+input { left: 390px; width: 667px; height: 73px; background: transparent; border: 1px solid #fff; border-radius: 14px; padding: 2px 60px 0 27px; font-size: 16px; font-weight: 700; }
+input:focus { outline: 2px solid #00aeff; }
+.eye { left: 1010px; top: 561px; width: 28px; height: 28px; background: none; }
+.submit { left: 524px; top: 685px; width: 396px; height: 56px; background: #00aeff; border-radius: 14px; font-size: 20px; text-align: left; padding-left: 8px; }
+.submit svg { position: absolute; right: 18px; top: 19px; }
+.card.off { left: 530px; width: 380px; height: 231px; padding-top: 61px; }
+.connect { left: 594px; top: 591px; width: 252px; height: 44px; background: #00aeff; border-radius: 14px; font-size: 15px; box-shadow: 0 3px 5px rgba(0,0,0,.3); display: flex; align-items: center; justify-content: center; gap: 14px; }
+.act.grip.off { left: 1140px; top: 462px; width: 162px; height: 76px; border-width: 2px; border-radius: 14px; }
+
+/* Pengaturan tampilan per layar: login / off / on */
+[data-show] { display: none !important; }
+.stage[data-state="login"] [data-show~="login"], .stage[data-state="off"] [data-show~="off"], .stage[data-state="on"] [data-show~="on"] { display: revert !important; }
+.stage[data-state="off"] .status, .stage[data-state="on"] .status, .stage[data-state="off"] .connect { display: flex !important; }
+.stage[data-state="login"] .pill { display: flex !important; }
+form { display: contents; }
+.stage[data-state="login"] form[data-show] { display: contents !important; }
+.stage { touch-action: none; user-select: none; -webkit-user-select: none; }
+button { touch-action: none; -webkit-tap-highlight-color: transparent; }
+.dpad.active, .act.active { background: #00aeff; }
+.joystick { touch-action: none; cursor: grab; }
+.msg { left: 372px; width: 700px; top: 690px; text-align: center; font-size: 16px; color: #ffd75e; }
+.stage[data-state="login"] .msg { top: 630px; }
+.rotate { display: none; position: fixed; top: 12px; width: 100%; text-align: center; font-size: 14px; }
+@media (orientation: portrait) { .rotate { display: block; } }

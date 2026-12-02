@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controller Transporter</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="rotate">Putar HP ke posisi landscape</div>
+<main class="stage" data-state="login">
+  <div class="side left"></div>
+  <div class="side right"></div>
+  <div class="screen"></div>
+  <h1 class="title">CONTROLLER <span>TRANSPORTER</span></h1>
+
+  <div class="movement" data-show="off on">Movement</div>
+  <div class="joystick" id="joystick"></div>
+  <button type="button" class="dpad" data-move="F" style="left:206px; top:558px">F</button>
+  <button type="button" class="dpad" data-move="L" style="left:158px; top:598px">L</button>
+  <button type="button" class="dpad" data-move="R" style="left:254px; top:598px">R</button>
+  <button type="button" class="dpad" data-move="B" style="left:206px; top:642px">B</button>
+
+  <!-- Layar Masuk -->
+  <div class="blank circle" data-show="login"></div>
+  <div class="blank rect" data-show="login"></div>
+  <div class="pill" data-show="login">Masuk</div>
+
+  <form id="loginForm" data-show="login">
+    <label for="username" style="top:409px">USERNAME</label>
+    <input id="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Ketik username" style="top:424px">
+
+    <label for="password" style="top:521px">PASSWORD</label>
+    <input id="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="Ketik password" style="top:536px">
+
+    <button type="button" class="eye" id="toggle" aria-label="Tampilkan atau sembunyikan password">
+      <svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="#fff" stroke-width="1.8">
+        <path d="M1 9s3.5-7 10-7 10 7 10 7-3.5 7-10 7S1 9 1 9z"/><circle cx="11" cy="9" r="3"/>
+      </svg>
+    </button>
+
+    <button type="submit" class="submit">MASUK KE SISTEM TRANSPORTER
+      <svg width="12" height="18" viewBox="0 0 12 18" fill="none" stroke="#fff" stroke-width="2.2"><path d="M2 2l7 7-7 7"/></svg>
+    </button>
+  </form>
+
+  <!-- Layar Disconnected & Connected -->
+  <button type="button" class="act grip off" id="grip" data-show="off on" disabled>Grip</button>
+  <button type="button" class="act" id="release" data-show="off on" style="top:553px" disabled>Release</button>
+  <div class="status" data-show="off on"><i id="dot"></i><span id="statusText"></span></div>
+
+  <p class="card off" data-show="off">Silahkan hubungkan<br>bluetooth untuk<br>mengontrol transporter</p>
+  <button type="button" class="connect" id="connect" data-show="off">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.5">
+      <path d="M5 5l8 8-4 4V1l4 4-8 8"/><path d="M1 9h1.5M15.500 9H17"/>
+    </svg>
+    <span id="connectText">Connect to Bluetooth</span>
+  </button>
+
+  <p class="card" data-show="on">Untuk keluar dari<br>controller, klik tombol<br>Logout.</p>
+  <button type="button" class="red stop" id="stop" data-show="on">STOP</button>
+  <button type="button" class="red logout" id="logout" data-show="on">LogOut</button>
+
+  <p class="msg" id="msg" role="alert"></p>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
