@@ -2,7 +2,7 @@
 body { background: #000; height: 100vh; overflow: hidden; font-family: 'Inter', Arial, sans-serif; color: #fff; }
 .stage { width: 1440px; height: 1024px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--s, 1)) translate(-5px, 13px); }
 .stage > *, form > * { position: absolute; }
-button, input { font-family: inherit; color: git#fff; }
+button, input { font-family: inherit; color: git#ffff; }
 button { border: 0; cursor: pointer; font-weight: 700; }
 button:active { filter: brightness(1.35); }
 
@@ -16,7 +16,7 @@ button:active { filter: brightness(1.35); }
 
 /* Kontrol kiri */
 .joystick { left: 176px; top: 369px; width: 109px; height: 104px; background: #000; border-radius: 50%; }
-.dpad { width: 48px; height: 47px; background: #000; border-radius: 50%; font-size: 20px; }
+.dpad { width: 48px; height: 47px; background: #ffffff; border-radius: 50%; font-size: 20px; }
 
 .movement { left: 171px; top: 274px; font-size: 20px; font-weight: 700; }
 .act { left: 1140px; width: 162px; height: 76px; background: #333132; border: 2px solid #aaa; border-radius: 14px; font-size: 32px; }
@@ -30,7 +30,7 @@ button:active { filter: brightness(1.35); }
 .stop { left: 632px; top: 606px; width: 182px; height: 48px; border-radius: 15px; font-size: 20px; }
 .logout { left: 678px; top: 757px; width: 88px; height: 32px; border-radius: 15px; font-size: 15px; }
 /* Kontrol kanan (kosong di halaman masuk) */
-.blank { background: #333132; border: 1px solid #aaa; }
+.blank { background: #ffffff; border: 1px solid #aaa; }
 .blank.circle { left: 1162px; top: 410px; width: 117px; height: 114px; border-radius: 50%; }
 .blank.rect { left: 1140px; top: 551px; width: 162px; height: 76px; border-width: 2px; border-radius: 14px; }
 
