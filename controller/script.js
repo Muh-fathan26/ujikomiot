@@ -1,5 +1,5 @@
 // ================= PENGATURAN (sesuaikan dengan robot) =================
-const LOGIN = { user: 'Admin', pass: 'Passwordd234' };
+const LOGIN = { user: 'Admin', pass:'kelompok14ujikom' };
 const CMD = { F: 'F', B: 'B', L: 'L', R: 'R', STOP: 'S', GRIP: 'G', RELEASE: 'O' };
 const REPEAT_MS = 200;   // perintah gerak dikirim ulang selama tombol ditahan
 const PROFILES = [
